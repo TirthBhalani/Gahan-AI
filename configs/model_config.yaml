@@ -1,0 +1,26 @@
+model:
+  name: "YOLOv5"  # or "Faster R-CNN"
+  pretrained: true
+  input_size: [640, 640]  # Input image size
+  num_classes: 2  # Number of classes (0: No Cutting, 1: Cutting)
+  
+training:
+  batch_size: 16
+  learning_rate: 0.001
+  num_epochs: 50
+  optimizer: "Adam"
+  weight_decay: 0.0005
+  
+data:
+  train_path: "../data/Train"
+  val_path: "../data/Val"
+  test_path: "../data/Test"
+  
+augmentation:
+  horizontal_flip: true
+  random_crop: true
+  scale: [0.8, 1.2]  # Scale range for augmentation
+  
+metrics:
+  iou_threshold: 0.5  # Intersection over Union threshold for evaluation
+  confidence_threshold: 0.5  # Confidence threshold for predictions
